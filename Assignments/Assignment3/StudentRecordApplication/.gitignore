@@ -1,0 +1,20 @@
+# Java files
+*.class
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.settings/
+.classpath
+.project
+
+# Log files
+*.log
+
+# Environment files
+.env
