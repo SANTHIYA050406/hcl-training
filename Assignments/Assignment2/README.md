@@ -51,3 +51,28 @@ Average Mark: 63.40
 
 ## Conclusion
 The Student Marks Management System was successfully implemented using modern Java features. Stream API was used to calculate statistics, Optional was used for safe searching, Switch Expressions were used for grading, and Text Blocks were used to generate the report.
+
+## output:
+STUDENT SEARCH
+Student Found: 105 - Priya - 76
+
+STUDENT GRADES
+Arun - 85 - Grade B
+Bala - 45 - Grade F
+Divya - 92 - Grade A
+Kavin - 35 - Grade F
+Priya - 76 - Grade C
+Ravi - 50 - Grade E
+Sneha - 68 - Grade D
+Manoj - 40 - Grade F
+Karthik - 88 - Grade B
+Meena - 55 - Grade E
+
+==================================
+STUDENT MARKS REPORT
+==================================
+Total Students       : 10
+Passed Students      : 7
+Highest Mark         : 92
+Average Mark         : 63.40
+==================================
