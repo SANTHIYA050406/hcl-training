@@ -84,3 +84,13 @@ The program successfully filters students who scored 50 or above and displays th
 ## Conclusion
 
 This assignment demonstrates the use of Predicate, Function and Consumer functional interfaces along with Java Collections and Stream API to process student records efficiently.
+## output:
+PASSED STUDENTS
+------------------------
+101 - Arun - 85
+103 - Divya - 92
+105 - Priya - 76
+106 - Ravi - 50
+107 - Sneha - 68
+109 - Karthik - 88
+110 - Meena - 55
