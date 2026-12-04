@@ -19,7 +19,8 @@ public class Student {
     }
 
     public static void main(String[] args) {
-        Student s = new Student(101, "Arun", "EEE", 85);
+        String department="Mechanical"
+        Student s = new Student(101, "Arun", department, 85);
         s.display();
     }
 }
