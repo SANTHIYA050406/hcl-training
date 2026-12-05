@@ -1,0 +1,40 @@
+# Assignment 04 – Maven, IDE, and Debugging
+
+
+
+## 1. Problem Statement
+To create a Maven Java project, add an external dependency, execute Maven build phases, debug logical errors, and analyze stack traces.
+
+## 2. Approach
+- Created a Maven project using the standard directory structure.
+- Used JUnit dependency for unit testing.
+- Executed Maven compile, test, and package commands.
+- Used IntelliJ IDEA debugging tools to identify logical errors.
+- Analyzed the NullPointerException using the stack trace.
+
+## 3. Implementation
+
+**External Dependency:** JUnit 5
+
+**Maven Commands:**
+- mvn clean compile
+- mvn test
+- mvn package
+
+**Logical Debugging:**
+Identified an incorrect comparison operator (>) in the DiscountCalculator program and corrected it to (>=).
+
+**Stack Trace Debugging:**
+The StackTraceExample program generated a NullPointerException because the length() method was called on a null string.
+
+**Correction:**
+Added a null check before calling the length() method.
+
+## 4. Output and Test Evidence
+- Maven compilation completed successfully.
+- Program executed successfully after correction.
+- Final output: Name is null.
+- Test and package results are to be attached.
+
+## 5. Learning Reflection
+Learned how to create Maven projects, manage dependencies, execute build phases, use breakpoints and variable inspection, and identify exceptions using stack traces.
