@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "Day 28 - Books API",
+    "description": "CRUD and query-parameter search tests for the in-memory Spring Boot Books API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "bookId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create book (201 + Location)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Effective Java\",\n  \"author\": \"Joshua Bloch\",\n  \"isbn\": \"9780134685991\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/books"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('Location header is present', () => pm.expect(pm.response.headers.get('Location')).to.be.a('string').and.not.empty);",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('bookId', body.id);",
+              "pm.test('Created book has an ID', () => pm.expect(body.id).to.exist);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all books",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "Get book by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "Search by title",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books?title=java"
+      }
+    },
+    {
+      "name": "Search by author",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books?author=bloch"
+      }
+    },
+    {
+      "name": "Search by title and author",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books?title=effective&author=joshua"
+      }
+    },
+    {
+      "name": "Replace book (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Effective Java - Updated\",\n  \"author\": \"Joshua Bloch\",\n  \"isbn\": \"9780134685991\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "Partially update book (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Effective Java, Third Edition\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "Delete book (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 204 No Content', () => pm.response.to.have.status(204));",
+              "pm.test('Response body is empty', () => pm.expect(pm.response.text()).to.eql(''));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown book (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/999999"
+      }
+    }
+  ]
+}
