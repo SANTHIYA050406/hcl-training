@@ -13,6 +13,8 @@ import com.vehicle_service.vehicle_service.jobcard.repository.JobCardRepository;
 import com.vehicle_service.vehicle_service.vehicle.entity.Vehicle;
 import com.vehicle_service.vehicle_service.vehicle.repository.VehicleRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -97,8 +99,8 @@ public class JobCardServiceImpl implements JobCardService {
     // Get all Job Cards
     @Override
     @Transactional(readOnly = true)
-    public List<JobCard> getAllJobCards() {
-        return jobCardRepository.findAll();
+    public Page<JobCard> getAllJobCards(Pageable pageable) {
+        return jobCardRepository.findAll(pageable);
     }
 
     // Get Job Card by ID

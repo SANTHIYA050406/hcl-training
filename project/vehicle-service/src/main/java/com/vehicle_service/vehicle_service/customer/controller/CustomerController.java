@@ -4,8 +4,10 @@ package com.vehicle_service.vehicle_service.customer.controller;
 import com.vehicle_service.vehicle_service.customer.entity.Customer;
 import com.vehicle_service.vehicle_service.customer.service.CustomerService;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,8 +28,12 @@ public class CustomerController {
 
     // Get All Customers
     @GetMapping
-    public List<Customer> getAllCustomers() {
-        return customerService.getAllCustomers();
+    public ResponseEntity<Page<Customer>> getAllCustomers(
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+                customerService.getAllCustomers(pageable)
+        );
     }
 
     // Get Customer By ID

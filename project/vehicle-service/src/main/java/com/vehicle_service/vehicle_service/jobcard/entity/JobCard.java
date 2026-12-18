@@ -13,6 +13,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(
@@ -71,6 +73,18 @@ public class JobCard {
     @Enumerated(EnumType.STRING)
     @Column(name = "job_status", nullable = false, length = 30)
     private JobCardStatus jobStatus = JobCardStatus.OPEN;
+
+    // Job Parts relationship
+    @OneToMany(mappedBy = "jobCard", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<JobPart> jobParts = new ArrayList<>();
+
+    // Job Labour relationship
+    @OneToMany(mappedBy = "jobCard", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<JobLabour> jobLabours = new ArrayList<>();
+
+    // Job Complaints relationship
+    @OneToMany(mappedBy = "jobCard", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<JobComplaint> complaints = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {

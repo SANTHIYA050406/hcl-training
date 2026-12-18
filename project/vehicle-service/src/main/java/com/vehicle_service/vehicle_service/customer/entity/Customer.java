@@ -1,12 +1,16 @@
 
 package com.vehicle_service.vehicle_service.customer.entity;
 
+import com.vehicle_service.vehicle_service.vehicle.entity.Vehicle;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "customers")
@@ -38,4 +42,7 @@ public class Customer {
 
     @Column(name = "address", length = 255)
     private String address;
+
+    @OneToMany(mappedBy = "customer")
+    private List<Vehicle> vehicles = new ArrayList<>();
 }

@@ -5,6 +5,8 @@ import com.vehicle_service.vehicle_service.vehicle.entity.Vehicle;
 import com.vehicle_service.vehicle_service.vehicle.repository.VehicleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -26,9 +28,10 @@ public class VehicleServiceImpl implements VehicleService {
     }
 
     @Override
-    public List<Vehicle> getAllVehicles() {
-        return vehicleRepository.findAll();
+    public Page<Vehicle> getAllVehicles(Pageable pageable) {
+        return vehicleRepository.findAll(pageable);
     }
+
 
     @Override
     public Optional<Vehicle> getVehicleById(Long vehicleId) {

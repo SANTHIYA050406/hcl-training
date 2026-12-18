@@ -4,7 +4,10 @@ package com.vehicle_service.vehicle_service.vehicle.controller;
 import com.vehicle_service.vehicle_service.vehicle.entity.Vehicle;
 import com.vehicle_service.vehicle_service.vehicle.service.VehicleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,10 +31,13 @@ public class VehicleController {
 
     // Get All Vehicles
     @GetMapping
-    public List<Vehicle> getAllVehicles() {
-        return vehicleService.getAllVehicles();
-    }
+    public ResponseEntity<Page<Vehicle>> getAllVehicles(
+            Pageable pageable) {
 
+        return ResponseEntity.ok(
+                vehicleService.getAllVehicles(pageable)
+        );
+    }
     // Get Vehicle By ID
     @GetMapping("/{id}")
     public Optional<Vehicle> getVehicleById(@PathVariable Long id) {

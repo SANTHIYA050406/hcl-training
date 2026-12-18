@@ -6,6 +6,9 @@ import com.vehicle_service.vehicle_service.appointment.service.AppointmentServic
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,8 +30,12 @@ public class AppointmentController {
     }
 
     @GetMapping
-    public List<Appointment> getAllAppointments() {
-        return appointmentService.getAllAppointments();
+    public ResponseEntity<Page<Appointment>> getAllAppointments(
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+                appointmentService.getAllAppointments(pageable)
+        );
     }
 
     @GetMapping("/{id}")

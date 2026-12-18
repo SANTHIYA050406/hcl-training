@@ -4,6 +4,11 @@ package com.vehicle_service.vehicle_service.employee.controller;
 import com.vehicle_service.vehicle_service.employee.entity.Employee;
 import com.vehicle_service.vehicle_service.employee.service.EmployeeService;
 import jakarta.validation.Valid;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,10 +32,13 @@ public class EmployeeController {
 
     // Get All Employees
     @GetMapping
-    public List<Employee> getAllEmployees() {
-        return employeeService.getAllEmployees();
-    }
+    public ResponseEntity<Page<Employee>> getAllEmployees(
+            Pageable pageable) {
 
+        return ResponseEntity.ok(
+                employeeService.getAllEmployees(pageable)
+        );
+    }
     // Get Employee By ID
     @GetMapping("/{id}")
     public Optional<Employee> getEmployeeById(@PathVariable Long id) {

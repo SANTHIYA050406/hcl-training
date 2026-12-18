@@ -4,7 +4,8 @@ package com.vehicle_service.vehicle_service.customer.service;
 import com.vehicle_service.vehicle_service.customer.entity.Customer;
 import com.vehicle_service.vehicle_service.customer.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,9 +24,10 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public List<Customer> getAllCustomers() {
-        return customerRepository.findAll();
+    public Page<Customer> getAllCustomers(Pageable pageable) {
+        return customerRepository.findAll(pageable);
     }
+
 
     @Override
     public Optional<Customer> getCustomerById(Long customerId) {

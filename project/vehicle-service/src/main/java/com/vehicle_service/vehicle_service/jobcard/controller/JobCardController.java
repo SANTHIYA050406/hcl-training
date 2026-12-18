@@ -8,6 +8,9 @@ import com.vehicle_service.vehicle_service.jobcard.service.JobCardService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,8 +35,12 @@ public class JobCardController {
 
     // Get all Job Cards
     @GetMapping
-    public List<JobCard> getAllJobCards() {
-        return jobCardService.getAllJobCards();
+    public ResponseEntity<Page<JobCard>> getAllJobCards(
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+                jobCardService.getAllJobCards(pageable)
+        );
     }
 
     // Get Job Card by ID
