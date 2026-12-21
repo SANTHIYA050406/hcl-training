@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Assignment 07 - Token Security Demo",
+    "description": "Tests public access, JWT login, protected resources, and ADMIN/STUDENT authorization. Uses test-only credentials.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "studentToken", "value": ""},
+    {"key": "adminToken", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "1. Public endpoint - no token",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/public/info"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Public endpoint returns 200', function () { pm.response.to.have.status(200); });"]}}]
+    },
+    {
+      "name": "2. Login as STUDENT",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"username\":\"student\",\"password\":\"Student123!\"}"}, "url": "{{baseUrl}}/api/auth/login"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Student login returns token', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().accessToken).to.be.a('string'); });", "pm.collectionVariables.set('studentToken', pm.response.json().accessToken);"]}}]
+    },
+    {
+      "name": "3. Student endpoint with STUDENT token",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{studentToken}}"}], "url": "{{baseUrl}}/api/student/profile"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Student can access student endpoint', function () { pm.response.to.have.status(200); });"]}}]
+    },
+    {
+      "name": "4. Admin endpoint with STUDENT token - forbidden",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{studentToken}}"}], "url": "{{baseUrl}}/api/admin/dashboard"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Student is forbidden from admin endpoint', function () { pm.response.to.have.status(403); });"]}}]
+    },
+    {
+      "name": "5. Login as ADMIN",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"Admin123!\"}"}, "url": "{{baseUrl}}/api/auth/login"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Admin login returns token', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().accessToken).to.be.a('string'); });", "pm.collectionVariables.set('adminToken', pm.response.json().accessToken);"]}}]
+    },
+    {
+      "name": "6. Admin endpoint with ADMIN token",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}], "url": "{{baseUrl}}/api/admin/dashboard"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Admin can access admin endpoint', function () { pm.response.to.have.status(200); });"]}}]
+    },
+    {
+      "name": "7. Protected endpoint without token - unauthorized",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/student/profile"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Protected endpoint rejects anonymous request', function () { pm.response.to.have.status(401); });"]}}]
+    }
+  ]
+}
