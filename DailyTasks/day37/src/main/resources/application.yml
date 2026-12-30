@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: books-api
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: always
+logging:
+  file:
+    name: logs/books-api.json
