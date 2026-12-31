@@ -32,10 +32,12 @@ class StudentServiceTest {
         var repository = new InMemoryStudentRepository();
         var service = new StudentService(repository, (to, message) -> { },
                 new StudentValidator());
+        // The builder accepts a non-empty address containing '@'; the validator
+        // applies the stricter email format rule during registration.
         var invalid = new Student.Builder()
-                .name("Kiran").age(19).email("not-an-email").build();
+                .name("Kiran").age(19).email("not-an-email@").build();
 
         assertThrows(IllegalArgumentException.class, () -> service.register(invalid));
-        assertFalse(repository.findByEmail("not-an-email").isPresent());
+        assertFalse(repository.findByEmail("not-an-email@").isPresent());
     }
 }
